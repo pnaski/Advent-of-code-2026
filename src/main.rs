@@ -1,5 +1,5 @@
-use advent_of_code_2026::import_input;
 use advent_of_code_2026::SolutionPart;
+use advent_of_code_2026::import_input;
 
 fn load_input(day: u32, input_type: String) -> Result<String, &'static str> {
     let path = format!("inputs/day_{day}/{input_type}.txt");
@@ -29,10 +29,7 @@ fn parse_args() -> Result<(u32, String, SolutionPart), String> {
     let mut solution_part = SolutionPart::Part1;
     let mut args = std::env::args().skip(1);
     while let Some(key) = args.next() {
-        let value = args
-            .next()
-            .ok_or_else(|| "key needs a value")
-            .unwrap();
+        let value = args.next().ok_or_else(|| "key needs a value").unwrap();
         if key == "--day" {
             day = value.parse::<u32>().unwrap();
         } else if key == "--input" {
@@ -54,9 +51,12 @@ fn parse_args() -> Result<(u32, String, SolutionPart), String> {
 fn main() {
     let (day, input, solution_part) = parse_args().unwrap();
     let input = load_input(day, input).unwrap();
-    let part = match solution_part {
-        SolutionPart::Part1 => 1,
-        SolutionPart::Part2 => 2,
-    };
-    println!("Loaded input for day {day}, part {part} ({} bytes)", input.len());
+    let answer = advent_of_code_2026::days::day_01::solve(&input, &solution_part).unwrap();
+    println!(
+        "Solution of day {day} part {} is {answer}",
+        match solution_part {
+            SolutionPart::Part1 => 1,
+            SolutionPart::Part2 => 2,
+        }
+    );
 }
