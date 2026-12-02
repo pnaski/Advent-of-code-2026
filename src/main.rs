@@ -29,7 +29,10 @@ fn parse_args() -> Result<(u32, String, SolutionPart), String> {
     let mut solution_part = SolutionPart::Part1;
     let mut args = std::env::args().skip(1);
     while let Some(key) = args.next() {
-        let value = args.next().ok_or_else(|| "key needs a value").unwrap();
+        let value = args
+            .next()
+            .ok_or_else(|| "key needs a value")
+            .unwrap();
         if key == "--day" {
             day = value.parse::<u32>().unwrap();
         } else if key == "--input" {
@@ -48,15 +51,29 @@ fn parse_args() -> Result<(u32, String, SolutionPart), String> {
     Ok((day, input_type, solution_part))
 }
 
+//DAY_SOLVERS
+fn select_day(
+    day: u32
+) -> Result<
+    for<'a, 'b> fn(&'a String, &'b SolutionPart) -> Result<u64, &'static str>,
+    &'static str
+> {
+    return Ok(match day {
+        1 => advent_of_code_2026::days::day_01::solve,
+        2 => advent_of_code_2026::days::day_02::solve,
+        _ => {
+            return Err("Did not find mathching day!");
+        }
+    });
+}
+
 fn main() {
     let (day, input, solution_part) = parse_args().unwrap();
     let input = load_input(day, input).unwrap();
-    let answer = advent_of_code_2026::days::day_01::solve(&input, &solution_part).unwrap();
-    println!(
-        "Solution of day {day} part {} is {answer}",
-        match solution_part {
-            SolutionPart::Part1 => 1,
-            SolutionPart::Part2 => 2,
-        }
-    );
+    let solver = select_day(day).unwrap();
+    let answer = solver(&input, &solution_part).unwrap();
+    println!("Solution of day {day} part {} is {answer}", match solution_part {
+        SolutionPart::Part1 => 1,
+        SolutionPart::Part2 => 2,
+    });
 }
