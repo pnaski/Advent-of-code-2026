@@ -1,5 +1,3 @@
-use std::println;
-
 use crate::SolutionPart;
 
 fn repeats_with_wildcards(pattern: &[u8], rest: &[u8]) -> bool {
