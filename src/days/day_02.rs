@@ -1,5 +1,3 @@
-use std::{ collections::HashMap, println };
-
 use crate::SolutionPart;
 
 fn color_to_index(c: &char) -> Result<u64, &'static str> {

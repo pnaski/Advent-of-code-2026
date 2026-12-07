@@ -55,7 +55,6 @@ fn solve_1(input: &String) -> Result<u64, &'static str> {
     Ok(ret)
 }
 
-fn rotate_point() {}
 fn in_bounds(x: i32, y: i32, width: usize) -> bool {
     if x < 0 || y < 0 {
         return false;
@@ -156,9 +155,9 @@ fn solve_2(input: &String) -> Result<u64, &'static str> {
                     if skip {
                         continue;
                     }
-                    // println!(" Got match, {:?}-------------------", sq_points);
-                    // print_match(&sq_points, width);
-                    // println!("--------------------------------------");
+                    println!(" Got match, {:?}-------------------", sq_points);
+                    print_match(&sq_points, width);
+                    println!("--------------------------------------");
                     sq_cache.push(sq_points.clone());
                     ret += 1;
                 }
