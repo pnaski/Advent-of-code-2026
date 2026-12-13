@@ -64,6 +64,7 @@ fn select_day(
         3 => advent_of_code_2026::days::day_03::solve,
         4 => advent_of_code_2026::days::day_04::solve,
         5 => advent_of_code_2026::days::day_05::solve,
+        6 => advent_of_code_2026::days::day_06::solve,
         _ => {
             return Err("Did not find mathching day!");
         }
